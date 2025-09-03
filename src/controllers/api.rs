@@ -38,7 +38,7 @@ pub struct EchoResponse {
 pub async fn health() -> Json<HealthResponse> {
     Json(HealthResponse {
         status: "OK".to_string(),
-        message: "Rust server is running!".to_string(),
+        message: "Rust server is running! 222".to_string(),
     })
 }
 

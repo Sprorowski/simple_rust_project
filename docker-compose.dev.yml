@@ -1,0 +1,29 @@
+services:
+  rust-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    environment:
+      - RUST_LOG=debug
+      - PORT=3000
+      - RUST_BACKTRACE=full
+    volumes:
+      # Mount source code for live reload (remove :ro to allow cargo-watch to work)
+      - ./src:/app/src
+      - ./Cargo.toml:/app/Cargo.toml
+      # Cache dependencies and allow cargo to write
+      - rust_target:/app/target
+      - rust_registry:/usr/local/cargo/registry
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  rust_target:
+  rust_registry:

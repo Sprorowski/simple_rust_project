@@ -25,8 +25,16 @@ async fn main() {
     
     info!("Starting server on {}", addr);
 
-    let listener = tokio::net::TcpListener::bind(&addr).await.unwrap();
-    info!("Server listening on http://{}", addr);
-    
-    axum::serve(listener, app).await.unwrap();
+    match tokio::net::TcpListener::bind(&addr).await {
+        Ok(listener) => {
+            info!("Server listening on http://{}", addr);
+            println!("Server listening on http://{}", addr);
+            axum::serve(listener, app).await.unwrap();
+        }
+        Err(e) => {
+            eprintln!("Failed to bind to {}: {}", addr, e);
+            info!("Failed to bind to {}: {}", addr, e);
+            std::process::exit(1);
+        }
+    }
 }
