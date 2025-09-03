@@ -1,0 +1,1 @@
+cargo:rustc-env=MIME_TYPES_GENERATED_PATH=/home/sprowsk/Documents/Learning/rust_project_test/target/debug/build/mime_guess-b34fb1e7483d4070/out/mime_types_generated.rs
